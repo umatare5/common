@@ -65,7 +65,7 @@ jobs:
       # against, and taking it from a workflow string would report against a
       # version the repository never declared.
       - name: Set up Go
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: ${{ inputs.go_version }}
           go-version-file: ${{ inputs.go_version_file }}
@@ -77,4 +77,4 @@ jobs:
         env:
           SCAN_PACKAGES: ${{ inputs.scan_packages }}
         run: |
-          go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 "${SCAN_PACKAGES}"
+          go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 "${SCAN_PACKAGES}"
